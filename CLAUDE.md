@@ -65,3 +65,10 @@ src/
 - ESLint configuration already set up with React rules
 - No TypeScript - uses JavaScript with PropTypes if needed
 - Clean, maintainable code without over-engineering
+
+## Overrides of the global rules
+
+vexed2 is a plain-JavaScript static site for the game, so these global rules don't apply here:
+- **Validation:** no Zod or other schema library. Use PropTypes for component props.
+- **Patterns:** no API response envelope or repository layer, because there's no backend.
+- **Testing:** no test requirement. The global coverage, TDD and E2E rules don't apply.
