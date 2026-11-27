@@ -17,10 +17,10 @@ This is a React-based implementation of the classic Vexed puzzle game. The game 
 
 ### Game Structure
 - **10×8 game board** - 10 blocks wide, 8 blocks tall, 40×40px blocks with spacing
-- **Block types**: 9 total types (block1.svg - block9.svg in assets/)
+- **Block types**: 9 total types (block1.svg - block9.svg in src/assets/)
   - Types 1-8: Movable blocks that eliminate when matching blocks touch
   - Type 9: Immovable obstacle blocks
-- **Level system**: 59 levels loaded from text files (level.1 - level.59 in assets/)
+- **Level system**: 59 levels loaded from text files (level.1 - level.59 in public/assets/, fetched at runtime)
 
 ### Level Data Format
 Level files contain 8 rows × 10 columns of digits:
@@ -34,14 +34,14 @@ Level files contain 8 rows × 10 columns of digits:
 - **Elimination**: 2+ adjacent blocks of same type eliminate automatically
 - **Win condition**: Clear all movable blocks (types 1-8) from level
 
-### Suggested Component Architecture (from requirements.md)
+### Component Layout
 ```
-App/
-├── GameBoard/           # Main game container
-├── GameDisplay/         # Visual game board  
-├── ControlPanel/        # UI controls (level, restart, next)
-├── Block/              # Individual block component
-└── LevelLoader/        # Level file management
+src/
+├── App.jsx
+├── Block.jsx                  # Individual block component
+├── components/                # GameBoard, ControlPanel, LoadingScreen, VictoryOverlay, FinalVictoryOverlay
+├── hooks/useGameEngine.js     # Game logic; fetches /assets/level.N
+└── constants/gameConstants.js # MAX_LEVEL and other constants
 ```
 
 ### State Management Requirements
